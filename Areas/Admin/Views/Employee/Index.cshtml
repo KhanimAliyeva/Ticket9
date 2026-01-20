@@ -1,0 +1,40 @@
+﻿@using Ticket9.ViewModels
+@using Ticket9.ViewModels.EmployeeVM
+@model List<EmployeeGetVM>
+
+<div class="container">
+    <div class="row">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Branch</th>
+                    <th scope="col">Image</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var branch in Model)
+                {
+                    <tr>
+                        <th scope="row">@branch.Id</th>
+                        <td>@branch.Name</td>
+                        <td>@branch.Description</td>
+                        <td>@branch.BranchName</td>
+                        <td>
+                            <img src="~/assets/images/@branch.ImageUrl" alt="Alternate Text" width="40px" height="40px" />    
+                        </td>
+                        <td>
+                            <a asp-action="Update" asp-route-id="@branch.Id" class="btn btn-warning">Update</a>
+                            <a asp-action="Delete" asp-route-id="@branch.Id" class="btn btn-danger">Delete</a>
+                        </td>
+                    </tr>
+
+                }
+
+            </tbody>
+        </table>
+    </div>
+</div>
